@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DCA Parking System</title>
+    
+    <link rel="icon" type="image/png" href="app-icon.png">
+    <link rel="apple-touch-icon" href="app-icon.png">
+    <meta name="theme-color" content="#0056b3">
+
+    <style>
+        :root {
+            --primary: #0056b3;
+            --secondary: #28a745;
+            --warning: #ffc107;
+            --info: #17a2b8;
+            --bg: #f4f7f6;
+            --text: #333;
+        }
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; 
+            margin: 0; 
+            padding: 0; 
+            background-color: var(--bg); 
+            color: var(--text);
+        }
+        .header {
+            background-color: var(--primary);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .container {
+            padding: 20px;
+            padding-bottom: 40px;
+        }
+        /* Screen Management */
+        .screen { display: none; }
+        .screen.active { display: block; }
+        
+        /* Forms and Inputs */
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; color: #555; }
+        input { 
+            width: 100%; 
+            padding: 12px; 
+            border: 1px solid #ccc; 
+            border-radius: 6px; 
+            box-sizing: border-box; 
+            font-size: 16px;
+        }
+        
+        /* Buttons */
+        button { 
+            width: 100%; 
+            padding: 14px; 
+            border: none; 
+            border-radius: 6px; 
+            font-size: 16px; 
+            font-weight: bold;
+            cursor: pointer; 
+            margin-top: 10px;
+        }
+        .btn-primary { background-color: var(--primary); color: white; }
+        .btn-success { background-color: var(--secondary); color: white; }
+        .btn-info { background-color: var(--info); color: white; }
+        .btn-outline { background-color: transparent; border: 2px solid var(--primary); color: var(--primary); }
+        
+        /* Small Action Buttons */
+        .action-buttons { display: flex; gap: 8px; justify-content: flex-end; margin-top: 8px; }
+        .btn-exit { background-color: #dc3545; color: white; padding: 8px 12px; width: auto; font-size: 14px; border-radius: 4px; margin: 0; }
+        .btn-edit { background-color: var(--warning); color: #000; padding: 8px 12px; width: auto; font-size: 14px; border-radius: 4px; margin: 0; }
+        .btn-open { background-color: var(--primary); color: white; padding: 8px 16px; width: auto; font-size: 14px; border-radius: 4px; margin: 0; }
+        
+        /* List and Search */
+        .search-bar { margin-bottom: 15px; }
+        .list-item { 
+            background: white; 
+            padding: 15px; 
+            border-radius: 8px; 
+            margin-bottom: 10px; 
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .plate { font-size: 18px; font-weight: bold; color: #000; }
+        .details { font-size: 14px; color: #666; margin-top: 4px; }
+        .instance-title { font-size: 18px; color: var(--primary); margin-bottom: 15px; font-weight: bold; text-align: center; }
+        .section-title { font-size: 16px; color: #333; margin: 25px 0 10px 0; border-bottom: 2px solid #ccc; padding-bottom: 5px; }
+    </style>
+</head>
+<body onload="goHome()">
+
+    <div class="header">
+        DCA Parking System
+    </div>
+
+    <div class="container">
+        
+        <div id="screen-setup" class="screen active">
+            
+            <h3 style="margin-top: 0; color: var(--primary);">Create New Instance</h3>
+            <div class="form-group">
+                <input type="date" id="instanceDate" required>
+            </div>
+            <button class="btn-primary" onclick="startNewInstance()">Start New Date</button>
+
+            <div class="section-title">History (Previous Dates)</div>
+            <div id="historyList">
+                </div>
+        </div>
+
+        <div id="screen-list" class="screen">
+            <div class="instance-title" id="displayDate"></div>
+            
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search plate or phone..." onkeyup="searchList()">
+            </div>
+
+            <div id="parkingList">
+                </div>
+
+            <button class="btn-success" onclick="showScreen('screen-add')">Add New Car +</button>
+            <button class="btn-info" onclick="exportToExcel()">Download to Excel (CSV)</button>
+            <button class="btn-outline" onclick="goHome()">Back to Home</button>
+        </div>
+
+        <div id="screen-add" class="screen">
+            <h3 style="margin-top: 0; color: var(--primary);">Register New Car</h3>
+            
+            <div class="form-group">
+                <label for="plateNumber">Number Plate</label>
+                <input type="text" id="plateNumber" placeholder="e.g. KAB 123C">
+            </div>
+            
+            <div class="form-group">
+                <label for="phoneNumber">Phone Number</label>
+                <input type="tel" id="phoneNumber" placeholder="e.g. 0712345678">
+            </div>
+
+            <button class="btn-success" onclick="saveRecord()">Save</button>
+            <button class="btn-outline" onclick="showScreen('screen-list')">Cancel</button>
+        </div>
+
+        <div id="screen-edit" class="screen">
+            <h3 style="margin-top: 0; color: var(--primary);">Edit Record</h3>
+            
+            <input type="hidden" id="editRecordId">
+            
+            <div class="form-group">
+                <label for="editPlateNumber">Number Plate</label>
+                <input type="text" id="editPlateNumber">
+            </div>
+            
+            <div class="form-group">
+                <label for="editPhoneNumber">Phone Number</label>
+                <input type="tel" id="editPhoneNumber">
+            </div>
+
+            <button class="btn-primary" onclick="updateRecord()">Update Record</button>
+            <button class="btn-outline" onclick="showScreen('screen-list')">Cancel</button>
+        </div>
+
+    </div>
+
+    <script>
+        let currentInstance = '';
+        let instanceData = [];
+
+        // --- Navigation ---
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        function goHome() {
+            document.getElementById('instanceDate').value = ''; 
+            loadHistory();
+            showScreen('screen-setup');
+        }
+
+        // --- History & Setup Logic ---
+        function loadHistory() {
+            const historyContainer = document.getElementById('historyList');
+            historyContainer.innerHTML = '';
+            
+            let instances = [];
+            
+            for (let i = 0; i < localStorage.length; i++) {
+                const key = localStorage.key(i);
+                if (key && key.startsWith('DCA_')) {
+                    const datePart = key.replace('DCA_', '');
+                    instances.push(datePart);
+                }
+            }
+
+            instances.sort().reverse();
+
+            if (instances.length === 0) {
+                historyContainer.innerHTML = '<p style="text-align:center; color:#999;">No previous records found.</p>';
+                return;
+            }
+
+            instances.forEach(date => {
+                historyContainer.innerHTML += `
+                    <div class="list-item">
+                        <div>
+                            <div class="plate">${date}</div>
+                        </div>
+                        <div>
+                            <button class="btn-open" onclick="openInstance('${date}')">Open</button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function startNewInstance() {
+            const dateInput = document.getElementById('instanceDate').value;
+            if (!dateInput) {
+                alert("Please select a date first!");
+                return;
+            }
+            openInstance(dateInput);
+        }
+
+        function openInstance(dateInput) {
+            currentInstance = "DCA_" + dateInput;
+            document.getElementById('displayDate').innerText = "Parking Log: " + dateInput;
+            document.getElementById('searchInput').value = '';
+            
+            loadData();
+            
+            if (!localStorage.getItem(currentInstance)) {
+                saveToStorage(); 
+            }
+            
+            showScreen('screen-list');
+        }
+
+        // --- Data Management Logic ---
+        function saveRecord() {
+            const plate = document.getElementById('plateNumber').value.trim();
+            const phone = document.getElementById('phoneNumber').value.trim();
+            
+            if (!plate || !phone) {
+                alert("Please fill in both Number Plate and Phone Number!");
+                return;
+            }
+
+            const newRecord = {
+                id: Date.now(),
+                plate: plate.toUpperCase(),
+                phone: phone,
+                timeIn: new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}),
+                exited: false,
+                timeOut: null
+            };
+
+            instanceData.push(newRecord);
+            saveToStorage();
+            
+            document.getElementById('plateNumber').value = '';
+            document.getElementById('phoneNumber').value = '';
+            
+            renderList();
+            showScreen('screen-list');
+        }
+
+        function openEdit(id) {
+            const record = instanceData.find(r => r.id === id);
+            if (record) {
+                document.getElementById('editRecordId').value = record.id;
+                document.getElementById('editPlateNumber').value = record.plate;
+                document.getElementById('editPhoneNumber').value = record.phone;
+                showScreen('screen-edit');
+            }
+        }
+
+        function updateRecord() {
+            const id = parseInt(document.getElementById('editRecordId').value);
+            const newPlate = document.getElementById('editPlateNumber').value.trim();
+            const newPhone = document.getElementById('editPhoneNumber').value.trim();
+
+            if (!newPlate || !newPhone) {
+                alert("Fields cannot be empty!");
+                return;
+            }
+
+            const recordIndex = instanceData.findIndex(r => r.id === id);
+            if (recordIndex > -1) {
+                instanceData[recordIndex].plate = newPlate.toUpperCase();
+                instanceData[recordIndex].phone = newPhone;
+                saveToStorage();
+                renderList();
+                showScreen('screen-list');
+            }
+        }
+
+        function markExited(id) {
+            const record = instanceData.find(r => r.id === id);
+            if (record) {
+                record.exited = true;
+                record.timeOut = new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+                saveToStorage();
+                renderList();
+            }
+        }
+
+        function saveToStorage() {
+            localStorage.setItem(currentInstance, JSON.stringify(instanceData));
+        }
+
+        function loadData() {
+            const stored = localStorage.getItem(currentInstance);
+            instanceData = stored ? JSON.parse(stored) : [];
+            renderList();
+        }
+
+        // --- Export to Excel (CSV) Logic ---
+        function exportToExcel() {
+            if (instanceData.length === 0) {
+                alert("There is no data to download yet!");
+                return;
+            }
+
+            // Create the headers for Excel
+            let csvContent = "Date,Number Plate,Phone Number,Time In,Time Out,Status\n";
+            const datePart = currentInstance.replace('DCA_', '');
+
+            // Add the data row by row
+            instanceData.forEach(car => {
+                const status = car.exited ? "Exited" : "Still Parked";
+                const timeOut = car.exited ? car.timeOut : "N/A";
+                
+                // We wrap variables in quotes to prevent issues with commas in user input
+                csvContent += `"${datePart}","${car.plate}","${car.phone}","${car.timeIn}","${timeOut}","${status}"\n`;
+            });
+
+            // Create a downloadable file object (Blob)
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement("a");
+            const url = URL.createObjectURL(blob);
+            
+            link.setAttribute("href", url);
+            link.setAttribute("download", `${currentInstance}_Parking_Log.csv`);
+            link.style.visibility = 'hidden';
+            
+            // Append to body, click it to trigger download, then remove it
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // --- Rendering Logic ---
+        function renderList(filterText = '') {
+            const listContainer = document.getElementById('parkingList');
+            listContainer.innerHTML = '';
+
+            let displayData = [...instanceData].reverse();
+
+            if (filterText) {
+                const lowerFilter = filterText.toLowerCase();
+                displayData = displayData.filter(car => 
+                    car.plate.toLowerCase().includes(lowerFilter) || 
+                    car.phone.includes(lowerFilter)
+                );
+            }
+
+            if (displayData.length === 0) {
+                listContainer.innerHTML = '<p style="text-align:center; color:#999;">No cars logged yet.</p>';
+                return;
+            }
+
+            displayData.forEach(car => {
+                const exitHtml = car.exited 
+                    ? `<div style="color: #666; font-size: 13px; font-weight: bold; margin-top: 8px; text-align: right;">Exited at ${car.timeOut}</div>` 
+                    : `<button class="btn-exit" onclick="markExited(${car.id})">Exit Car</button>`;
+
+                listContainer.innerHTML += `
+                    <div class="list-item">
+                        <div>
+                            <div class="plate">${car.plate}</div>
+                            <div class="details">Phone: ${car.phone} <br> Time In: ${car.timeIn}</div>
+                        </div>
+                        <div>
+                            <div class="action-buttons">
+                                <button class="btn-edit" onclick="openEdit(${car.id})">Edit</button>
+                                ${!car.exited ? exitHtml : ''}
+                            </div>
+                            ${car.exited ? exitHtml : ''}
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function searchList() {
+            const searchText = document.getElementById('searchInput').value;
+            renderList(searchText);
+        }
+    </script>
+</body>
+</html>
