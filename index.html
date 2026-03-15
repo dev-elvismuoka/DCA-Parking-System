@@ -4,162 +4,189 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DCA Parking System</title>
-    
-    <link rel="icon" type="image/png" href="app-icon.png">
-    <link rel="apple-touch-icon" href="app-icon.png">
-    <meta name="theme-color" content="#0056b3">
+    <meta name="theme-color" content="#38b6ff">
 
     <style>
         :root {
-            --primary: #0056b3;
-            --secondary: #28a745;
-            --warning: #ffc107;
-            --info: #17a2b8;
-            --bg: #f4f7f6;
-            --text: #333;
+            --sky-blue: #38b6ff;
+            --sky-blue-dark: #0099e6;
+            --white: #ffffff;
+            --maroon: #800000;
+            --bg: #f4f9f9;
+            --text-dark: #333333;
+            --text-light: #777777;
         }
         body { 
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; 
-            margin: 0; 
-            padding: 0; 
+            margin: 0; padding: 0; 
             background-color: var(--bg); 
-            color: var(--text);
+            color: var(--text-dark);
         }
         .header {
-            background-color: var(--primary);
-            color: white;
+            background-color: var(--white);
+            color: var(--sky-blue-dark);
             padding: 15px;
             text-align: center;
-            font-size: 20px;
-            font-weight: bold;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-        }
-        .container {
-            padding: 20px;
-            padding-bottom: 40px;
-        }
-        /* Screen Management */
-        .screen { display: none; }
-        .screen.active { display: block; }
-        
-        /* Forms and Inputs */
-        .form-group { margin-bottom: 15px; }
-        label { display: block; margin-bottom: 5px; font-weight: bold; color: #555; }
-        input { 
-            width: 100%; 
-            padding: 12px; 
-            border: 1px solid #ccc; 
-            border-radius: 6px; 
-            box-sizing: border-box; 
-            font-size: 16px;
-        }
-        
-        /* Buttons */
-        button { 
-            width: 100%; 
-            padding: 14px; 
-            border: none; 
-            border-radius: 6px; 
-            font-size: 16px; 
-            font-weight: bold;
-            cursor: pointer; 
-            margin-top: 10px;
-        }
-        .btn-primary { background-color: var(--primary); color: white; }
-        .btn-success { background-color: var(--secondary); color: white; }
-        .btn-info { background-color: var(--info); color: white; }
-        .btn-outline { background-color: transparent; border: 2px solid var(--primary); color: var(--primary); }
-        
-        /* Small Action Buttons */
-        .action-buttons { display: flex; gap: 8px; justify-content: flex-end; margin-top: 8px; }
-        .btn-exit { background-color: #dc3545; color: white; padding: 8px 12px; width: auto; font-size: 14px; border-radius: 4px; margin: 0; }
-        .btn-edit { background-color: var(--warning); color: #000; padding: 8px 12px; width: auto; font-size: 14px; border-radius: 4px; margin: 0; }
-        .btn-open { background-color: var(--primary); color: white; padding: 8px 16px; width: auto; font-size: 14px; border-radius: 4px; margin: 0; }
-        
-        /* List and Search */
-        .search-bar { margin-bottom: 15px; }
-        .list-item { 
-            background: white; 
-            padding: 15px; 
-            border-radius: 8px; 
-            margin-bottom: 10px; 
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            font-size: 22px;
+            font-weight: 800;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
-        .plate { font-size: 18px; font-weight: bold; color: #000; }
-        .details { font-size: 14px; color: #666; margin-top: 4px; }
-        .instance-title { font-size: 18px; color: var(--primary); margin-bottom: 15px; font-weight: bold; text-align: center; }
-        .section-title { font-size: 16px; color: #333; margin: 25px 0 10px 0; border-bottom: 2px solid #ccc; padding-bottom: 5px; }
+        .header-btn {
+            background: none; border: none; color: var(--maroon); font-size: 14px; font-weight: bold; cursor: pointer;
+        }
+        .container { padding: 20px; padding-bottom: 40px; }
+        
+        /* Screens */
+        .screen { display: none; }
+        .screen.active { display: block; animation: fadeIn 0.3s; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        
+        /* Forms */
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: 600; color: var(--sky-blue-dark); font-size: 14px; }
+        input { 
+            width: 100%; padding: 14px; border: 2px solid #e0e0e0; border-radius: 8px; 
+            box-sizing: border-box; font-size: 16px; transition: border-color 0.3s;
+        }
+        input:focus { border-color: var(--sky-blue); outline: none; }
+        
+        /* Buttons */
+        button { 
+            width: 100%; padding: 14px; border: none; border-radius: 8px; 
+            font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 5px; transition: 0.2s;
+        }
+        .btn-primary { background-color: var(--sky-blue); color: var(--white); box-shadow: 0 4px 6px rgba(56, 182, 255, 0.2); }
+        .btn-primary:active { background-color: var(--sky-blue-dark); }
+        .btn-outline { background-color: transparent; border: 2px solid var(--sky-blue); color: var(--sky-blue); }
+        
+        /* Action Buttons */
+        .action-buttons { display: flex; gap: 8px; justify-content: flex-end; margin-top: 5px; }
+        .btn-maroon { background-color: var(--maroon); color: var(--white); padding: 8px 12px; width: auto; font-size: 14px; margin: 0; }
+        .btn-edit { background-color: #f1c40f; color: #333; padding: 8px 12px; width: auto; font-size: 14px; margin: 0; }
+        .btn-info { background-color: #17a2b8; color: var(--white); margin-top: 15px; }
+        
+        /* Rapid Entry Box */
+        .rapid-entry-box {
+            background: var(--white); padding: 15px; border-radius: 12px; margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.06); border-top: 4px solid var(--sky-blue);
+        }
+
+        /* Cards & Lists */
+        .list-item { 
+            background: var(--white); padding: 16px; border-radius: 12px; margin-bottom: 12px; 
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04); display: flex; justify-content: space-between; align-items: center;
+            border-left: 4px solid var(--sky-blue);
+        }
+        .plate { font-size: 18px; font-weight: 800; color: var(--text-dark); letter-spacing: 1px; }
+        .details { font-size: 13px; color: var(--text-light); margin-top: 6px; line-height: 1.4; }
+        .member-badge { background-color: #ffd700; color: #8b6508; font-size: 11px; padding: 2px 6px; border-radius: 4px; font-weight: bold; margin-left: 8px; }
+        
+        /* Suggestions Box */
+        #suggestions { margin-top: 5px; margin-bottom: 10px; }
+        .suggestion-card {
+            background: var(--white); border: 1px solid var(--sky-blue); padding: 12px; border-radius: 8px;
+            margin-bottom: 8px; cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+        }
+        .suggestion-card:active { background: #e6f5ff; }
+
+        /* Login Screen Specifics */
+        .login-box { background: var(--white); padding: 30px 20px; border-radius: 16px; box-shadow: 0 10px 20px rgba(0,0,0,0.05); margin-top: 20px;}
+        .app-logo { text-align: center; color: var(--sky-blue); font-size: 40px; margin-bottom: 30px; font-weight: 900;}
+        
+        /* Tabs */
+        .tabs { display: flex; margin-bottom: 20px; background: var(--white); border-radius: 8px; overflow: hidden; box-shadow: 0 2px 5px rgba(0,0,0,0.05);}
+        .tab { flex: 1; text-align: center; padding: 12px; font-weight: bold; color: var(--text-light); cursor: pointer; }
+        .tab.active { background: var(--sky-blue); color: var(--white); }
     </style>
 </head>
-<body onload="goHome()">
+<body>
 
-    <div class="header">
-        DCA Parking System
+    <div class="header" id="mainHeader" style="display: none;">
+        <span>DCA Parking</span>
+        <button class="header-btn" onclick="logout()">Logout</button>
     </div>
 
     <div class="container">
         
-        <div id="screen-setup" class="screen active">
-            
-            <h3 style="margin-top: 0; color: var(--primary);">Create New Instance</h3>
-            <div class="form-group">
-                <input type="date" id="instanceDate" required>
-            </div>
-            <button class="btn-primary" onclick="startNewInstance()">Start New Date</button>
-
-            <div class="section-title">History (Previous Dates)</div>
-            <div id="historyList">
+        <div id="screen-login" class="screen active">
+            <div class="login-box">
+                <div class="app-logo">DCA</div>
+                
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="loginUser" placeholder="Email">
                 </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPass" placeholder="Password">
+                </div>
+                <button class="btn-primary" onclick="login()">Login</button>
+            </div>
+        </div>
+
+        <div id="screen-setup" class="screen">
+            <div class="tabs">
+                <div class="tab active" onclick="switchHomeTab('instances')">Daily Logs</div>
+                <div class="tab" onclick="switchHomeTab('members')">Members List</div>
+            </div>
+
+            <div id="tab-instances">
+                <div class="form-group">
+                    <label>Start New Date Instance</label>
+                    <input type="date" id="instanceDate" required>
+                </div>
+                <button class="btn-primary" onclick="startNewInstance()">Open Register</button>
+
+                <h4 style="color: var(--sky-blue-dark); margin-top: 30px; border-bottom: 2px solid #eee; padding-bottom: 5px;">Previous Registers</h4>
+                <div id="historyList">Loading history...</div>
+            </div>
+
+            <div id="tab-members" style="display: none;">
+                <h4 style="color: var(--sky-blue-dark); border-bottom: 2px solid #eee; padding-bottom: 5px;">Verified Church Members (3+ Visits)</h4>
+                <div id="membersList">Loading members...</div>
+            </div>
         </div>
 
         <div id="screen-list" class="screen">
-            <div class="instance-title" id="displayDate"></div>
+            <h3 style="color: var(--sky-blue-dark); text-align: center; margin-top: 0;" id="displayDate"></h3>
             
-            <div class="search-bar">
-                <input type="text" id="searchInput" placeholder="Search plate or phone..." onkeyup="searchList()">
+            <div class="rapid-entry-box">
+                <h4 style="margin-top: 0; margin-bottom: 10px; color: var(--sky-blue-dark);">Register New Entry</h4>
+                
+                <input type="text" id="plateNumber" placeholder="Number Plate (e.g. KAB 123C)" onkeyup="suggestCars()" autocomplete="off" style="text-transform: uppercase; margin-bottom: 10px;">
+                <div id="suggestions"></div>
+                
+                <input type="tel" id="phoneNumber" placeholder="Phone Number (e.g. 0712345678)" maxlength="10" style="margin-bottom: 10px;">
+                
+                <button class="btn-primary" onclick="saveRecord()">Save Entry</button>
             </div>
 
-            <div id="parkingList">
-                </div>
+            <h4 style="color: var(--text-dark); margin-bottom: 10px;">Parked Cars</h4>
+            <input type="text" id="searchInput" placeholder="Search plate or phone..." onkeyup="searchList()" style="margin-bottom: 15px; border-radius: 20px;">
 
-            <button class="btn-success" onclick="showScreen('screen-add')">Add New Car +</button>
+            <div id="parkingList"></div>
+
             <button class="btn-info" onclick="exportToExcel()">Download to Excel (CSV)</button>
-            <button class="btn-outline" onclick="goHome()">Back to Home</button>
-        </div>
-
-        <div id="screen-add" class="screen">
-            <h3 style="margin-top: 0; color: var(--primary);">Register New Car</h3>
-            
-            <div class="form-group">
-                <label for="plateNumber">Number Plate</label>
-                <input type="text" id="plateNumber" placeholder="e.g. KAB 123C">
-            </div>
-            
-            <div class="form-group">
-                <label for="phoneNumber">Phone Number</label>
-                <input type="tel" id="phoneNumber" placeholder="e.g. 0712345678">
-            </div>
-
-            <button class="btn-success" onclick="saveRecord()">Save</button>
-            <button class="btn-outline" onclick="showScreen('screen-list')">Cancel</button>
+            <button class="btn-outline" onclick="goHome()">Back to Home Dashboard</button>
         </div>
 
         <div id="screen-edit" class="screen">
-            <h3 style="margin-top: 0; color: var(--primary);">Edit Record</h3>
+            <h3 style="color: var(--sky-blue-dark); margin-bottom: 5px;">Edit Record</h3>
+            <p id="editScreenDate" style="color: var(--text-light); font-size: 14px; margin-top: 0; margin-bottom: 20px;"></p>
             
             <input type="hidden" id="editRecordId">
             
             <div class="form-group">
-                <label for="editPlateNumber">Number Plate</label>
-                <input type="text" id="editPlateNumber">
+                <label>Number Plate</label>
+                <input type="text" id="editPlateNumber" style="text-transform: uppercase;">
             </div>
             
             <div class="form-group">
-                <label for="editPhoneNumber">Phone Number</label>
-                <input type="tel" id="editPhoneNumber">
+                <label>Phone Number</label>
+                <input type="tel" id="editPhoneNumber" maxlength="10">
             </div>
 
             <button class="btn-primary" onclick="updateRecord()">Update Record</button>
@@ -168,229 +195,354 @@
 
     </div>
 
-    <script>
-        let currentInstance = '';
-        let instanceData = [];
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-app.js";
+        import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-auth.js";
+        import { getFirestore, collection, doc, setDoc, getDoc, updateDoc, onSnapshot, addDoc, query, where, orderBy } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-firestore.js";
 
-        // --- Navigation ---
-        function showScreen(screenId) {
+        const firebaseConfig = {
+            apiKey: "AIzaSyBcI5rMe77KZLhjgsGyhEbAfMwup6d7VaU",
+            authDomain: "dca-parking.firebaseapp.com",
+            projectId: "dca-parking",
+            storageBucket: "dca-parking.firebasestorage.app",
+            messagingSenderId: "289898595240",
+            appId: "1:289898595240:web:bac04ed4767a62ca12d39d"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        // Global State
+        let currentInstanceDate = '';
+        let instanceData = [];
+        let globalCars = {};
+        
+        let instanceListener = null;
+        let globalListener = null;
+        let historyListener = null;
+
+        // --- AUTHENTICATION ---
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                document.getElementById('mainHeader').style.display = 'flex';
+                window.goHome();
+                startGlobalListener(); 
+            } else {
+                document.getElementById('mainHeader').style.display = 'none';
+                window.showScreen('screen-login');
+                if(instanceListener) instanceListener();
+                if(globalListener) globalListener();
+                if(historyListener) historyListener();
+            }
+        });
+
+        window.login = async () => {
+            const email = document.getElementById('loginUser').value.trim();
+            const pass = document.getElementById('loginPass').value.trim();
+            try {
+                await signInWithEmailAndPassword(auth, email, pass);
+                document.getElementById('loginPass').value = '';
+            } catch (error) {
+                alert("Login Failed: Please check your email and password.");
+                console.error(error);
+            }
+        };
+
+        window.logout = async () => {
+            await signOut(auth);
+        };
+
+        // --- NAVIGATION & UI ---
+        window.showScreen = (screenId) => {
             document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
             document.getElementById(screenId).classList.add('active');
-        }
+        };
 
-        function goHome() {
+        window.switchHomeTab = (tabName) => {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            if (tabName === 'instances') {
+                document.getElementById('tab-instances').style.display = 'block';
+                document.getElementById('tab-members').style.display = 'none';
+            } else {
+                document.getElementById('tab-instances').style.display = 'none';
+                document.getElementById('tab-members').style.display = 'block';
+                renderMembers();
+            }
+        };
+
+        window.goHome = () => {
             document.getElementById('instanceDate').value = ''; 
             loadHistory();
-            showScreen('screen-setup');
-        }
+            window.showScreen('screen-setup');
+            window.switchHomeTab('instances');
+            if(instanceListener) { instanceListener(); instanceListener = null; } 
+        };
 
-        // --- History & Setup Logic ---
-        function loadHistory() {
-            const historyContainer = document.getElementById('historyList');
-            historyContainer.innerHTML = '';
-            
-            let instances = [];
-            
-            for (let i = 0; i < localStorage.length; i++) {
-                const key = localStorage.key(i);
-                if (key && key.startsWith('DCA_')) {
-                    const datePart = key.replace('DCA_', '');
-                    instances.push(datePart);
-                }
-            }
-
-            instances.sort().reverse();
-
-            if (instances.length === 0) {
-                historyContainer.innerHTML = '<p style="text-align:center; color:#999;">No previous records found.</p>';
-                return;
-            }
-
-            instances.forEach(date => {
-                historyContainer.innerHTML += `
-                    <div class="list-item">
-                        <div>
-                            <div class="plate">${date}</div>
-                        </div>
-                        <div>
-                            <button class="btn-open" onclick="openInstance('${date}')">Open</button>
-                        </div>
-                    </div>
-                `;
+        // --- DATABASE LOGIC ---
+        function startGlobalListener() {
+            globalListener = onSnapshot(collection(db, "global_cars"), (snapshot) => {
+                globalCars = {};
+                snapshot.forEach((doc) => {
+                    globalCars[doc.id] = doc.data();
+                });
+                renderMembers();
+            }, (error) => {
+                console.error("Global listener error: ", error);
             });
         }
 
-        function startNewInstance() {
-            const dateInput = document.getElementById('instanceDate').value;
-            if (!dateInput) {
-                alert("Please select a date first!");
-                return;
-            }
-            openInstance(dateInput);
+        function loadHistory() {
+            historyListener = onSnapshot(query(collection(db, "instances"), orderBy("date", "desc")), (snapshot) => {
+                const historyContainer = document.getElementById('historyList');
+                historyContainer.innerHTML = '';
+                
+                if (snapshot.empty) {
+                    historyContainer.innerHTML = '<p style="color:var(--text-light);">No previous registers.</p>';
+                    return;
+                }
+
+                snapshot.forEach(doc => {
+                    historyContainer.innerHTML += `
+                        <div class="list-item" style="cursor:pointer;" onclick="openInstance('${doc.id}')">
+                            <div class="plate">${doc.id}</div>
+                            <div style="color: var(--sky-blue); font-weight:bold;">Open &rarr;</div>
+                        </div>
+                    `;
+                });
+            }, (error) => {
+                console.error("History listener error: ", error);
+            });
         }
 
-        function openInstance(dateInput) {
-            currentInstance = "DCA_" + dateInput;
-            document.getElementById('displayDate').innerText = "Parking Log: " + dateInput;
+        window.startNewInstance = async () => {
+            const dateInput = document.getElementById('instanceDate').value;
+            if (!dateInput) return alert("Select a date!");
+            
+            try {
+                await setDoc(doc(db, "instances", dateInput), { date: dateInput });
+                window.openInstance(dateInput);
+            } catch (error) {
+                console.error(error);
+                alert("Failed to create instance: " + error.message);
+            }
+        };
+
+        window.openInstance = (dateInput) => {
+            currentInstanceDate = dateInput;
+            document.getElementById('displayDate').innerText = "Date: " + dateInput;
+            document.getElementById('editScreenDate').innerText = "Instance: " + dateInput;
             document.getElementById('searchInput').value = '';
             
-            loadData();
+            const q = query(collection(db, "daily_logs"), where("date", "==", dateInput));
             
-            if (!localStorage.getItem(currentInstance)) {
-                saveToStorage(); 
-            }
+            if (instanceListener) instanceListener(); 
             
-            showScreen('screen-list');
-        }
+            instanceListener = onSnapshot(q, (snapshot) => {
+                instanceData = [];
+                snapshot.forEach((doc) => {
+                    instanceData.push({ id: doc.id, ...doc.data() });
+                });
+                
+                instanceData.sort((a, b) => b.timestamp - a.timestamp);
+                
+                renderList();
+            }, (error) => {
+                console.error("Instance listener error: ", error);
+                alert("Failed to load cars! Firestore might be blocking it. Check console.");
+            });
+            
+            window.showScreen('screen-list');
+        };
 
-        // --- Data Management Logic ---
-        function saveRecord() {
-            const plate = document.getElementById('plateNumber').value.trim();
+        window.saveRecord = async () => {
+            const plateInput = document.getElementById('plateNumber').value.trim().toUpperCase();
             const phone = document.getElementById('phoneNumber').value.trim();
             
-            if (!plate || !phone) {
-                alert("Please fill in both Number Plate and Phone Number!");
-                return;
+            if (!plateInput || !phone) return alert("Fill in both fields!");
+
+            // 10-DIGIT PHONE VALIDATION
+            const phoneRegex = /^\d{10}$/;
+            if (!phoneRegex.test(phone)) {
+                return alert("Invalid Phone Number! It must be exactly 10 digits (e.g., 0712345678).");
             }
 
-            const newRecord = {
-                id: Date.now(),
-                plate: plate.toUpperCase(),
-                phone: phone,
-                timeIn: new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}),
-                exited: false,
-                timeOut: null
-            };
+            // DUPLICATE CHECK
+            const isAlreadyParked = instanceData.some(car => car.plate === plateInput && car.exited === false);
+            if (isAlreadyParked) {
+                return alert(`Cannot register! The vehicle ${plateInput} is already parked and has not been marked as exited.`);
+            }
 
-            instanceData.push(newRecord);
-            saveToStorage();
-            
-            document.getElementById('plateNumber').value = '';
-            document.getElementById('phoneNumber').value = '';
-            
-            renderList();
-            showScreen('screen-list');
-        }
+            try {
+                // 1. Add Log
+                await addDoc(collection(db, "daily_logs"), {
+                    date: currentInstanceDate,
+                    plate: plateInput,
+                    phone: phone,
+                    timeIn: new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}),
+                    exited: false,
+                    timeOut: null,
+                    timestamp: Date.now()
+                });
 
-        function openEdit(id) {
-            const record = instanceData.find(r => r.id === id);
+                // 2. Update Membership
+                const carRef = doc(db, "global_cars", plateInput);
+                const carSnap = await getDoc(carRef);
+                
+                if (carSnap.exists()) {
+                    await updateDoc(carRef, { visits: carSnap.data().visits + 1, phone: phone });
+                } else {
+                    await setDoc(carRef, { phone: phone, visits: 1 });
+                }
+                
+                // Clear UI
+                document.getElementById('plateNumber').value = '';
+                document.getElementById('phoneNumber').value = '';
+                document.getElementById('suggestions').innerHTML = '';
+                document.getElementById('plateNumber').focus(); 
+                
+            } catch (error) {
+                console.error("Save Error:", error);
+                alert("Could not save to database! Are your Firestore security rules set?");
+            }
+        };
+
+        // --- EDIT LOGIC ---
+        window.openEdit = (docId) => {
+            const record = instanceData.find(r => r.id === docId);
             if (record) {
                 document.getElementById('editRecordId').value = record.id;
                 document.getElementById('editPlateNumber').value = record.plate;
                 document.getElementById('editPhoneNumber').value = record.phone;
-                showScreen('screen-edit');
+                window.showScreen('screen-edit');
             }
-        }
+        };
 
-        function updateRecord() {
-            const id = parseInt(document.getElementById('editRecordId').value);
-            const newPlate = document.getElementById('editPlateNumber').value.trim();
+        window.updateRecord = async () => {
+            const docId = document.getElementById('editRecordId').value;
+            const newPlate = document.getElementById('editPlateNumber').value.trim().toUpperCase();
             const newPhone = document.getElementById('editPhoneNumber').value.trim();
 
-            if (!newPlate || !newPhone) {
-                alert("Fields cannot be empty!");
-                return;
+            if (!newPlate || !newPhone) return alert("Fields cannot be empty!");
+
+            // 10-DIGIT PHONE VALIDATION FOR EDITS
+            const phoneRegex = /^\d{10}$/;
+            if (!phoneRegex.test(newPhone)) {
+                return alert("Invalid Phone Number! It must be exactly 10 digits.");
             }
 
-            const recordIndex = instanceData.findIndex(r => r.id === id);
-            if (recordIndex > -1) {
-                instanceData[recordIndex].plate = newPlate.toUpperCase();
-                instanceData[recordIndex].phone = newPhone;
-                saveToStorage();
-                renderList();
-                showScreen('screen-list');
+            try {
+                await updateDoc(doc(db, "daily_logs", docId), {
+                    plate: newPlate,
+                    phone: newPhone
+                });
+                window.showScreen('screen-list');
+            } catch (error) {
+                console.error("Update Error:", error);
+                alert("Failed to update record.");
             }
-        }
+        };
 
-        function markExited(id) {
-            const record = instanceData.find(r => r.id === id);
-            if (record) {
-                record.exited = true;
-                record.timeOut = new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
-                saveToStorage();
-                renderList();
+        window.markExited = async (docId) => {
+            try {
+                await updateDoc(doc(db, "daily_logs", docId), {
+                    exited: true,
+                    timeOut: new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})
+                });
+            } catch (error) {
+                console.error("Exit Error:", error);
+                alert("Failed to mark as exited.");
             }
-        }
+        };
 
-        function saveToStorage() {
-            localStorage.setItem(currentInstance, JSON.stringify(instanceData));
-        }
-
-        function loadData() {
-            const stored = localStorage.getItem(currentInstance);
-            instanceData = stored ? JSON.parse(stored) : [];
-            renderList();
-        }
-
-        // --- Export to Excel (CSV) Logic ---
-        function exportToExcel() {
-            if (instanceData.length === 0) {
-                alert("There is no data to download yet!");
-                return;
-            }
-
-            // Create the headers for Excel
-            let csvContent = "Date,Number Plate,Phone Number,Time In,Time Out,Status\n";
-            const datePart = currentInstance.replace('DCA_', '');
-
-            // Add the data row by row
-            instanceData.forEach(car => {
-                const status = car.exited ? "Exited" : "Still Parked";
-                const timeOut = car.exited ? car.timeOut : "N/A";
-                
-                // We wrap variables in quotes to prevent issues with commas in user input
-                csvContent += `"${datePart}","${car.plate}","${car.phone}","${car.timeIn}","${timeOut}","${status}"\n`;
-            });
-
-            // Create a downloadable file object (Blob)
-            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-            const link = document.createElement("a");
-            const url = URL.createObjectURL(blob);
+        // --- AUTO-SUGGEST & RENDERING ---
+        window.suggestCars = () => {
+            const input = document.getElementById('plateNumber').value.toUpperCase().replace(/\s/g, '');
+            const suggestionsDiv = document.getElementById('suggestions');
+            suggestionsDiv.innerHTML = '';
             
-            link.setAttribute("href", url);
-            link.setAttribute("download", `${currentInstance}_Parking_Log.csv`);
-            link.style.visibility = 'hidden';
+            if (input.length < 2) return; 
             
-            // Append to body, click it to trigger download, then remove it
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
+            for (const [plate, data] of Object.entries(globalCars)) {
+                if (plate.replace(/\s/g, '').includes(input)) {
+                    const isMember = data.visits >= 3;
+                    suggestionsDiv.innerHTML += `
+                        <div class="suggestion-card" onclick="autofillForm('${plate}', '${data.phone}')">
+                            <div>
+                                <div style="font-weight:bold; color:var(--sky-blue-dark);">${plate} ${isMember ? '<span class="member-badge">Member</span>' : ''}</div>
+                                <div style="font-size:12px; color:var(--text-light);">${data.phone} (${data.visits} visits)</div>
+                            </div>
+                            <div style="font-size:18px; color:var(--sky-blue);">+</div>
+                        </div>
+                    `;
+                }
+            }
+        };
+
+        window.autofillForm = (plate, phone) => {
+            document.getElementById('plateNumber').value = plate;
+            document.getElementById('phoneNumber').value = phone;
+            document.getElementById('suggestions').innerHTML = ''; 
+        };
+
+        function renderMembers() {
+            const membersList = document.getElementById('membersList');
+            if(!membersList) return;
+            membersList.innerHTML = '';
+            
+            let membersCount = 0;
+            for (const [plate, data] of Object.entries(globalCars)) {
+                if (data.visits >= 3) {
+                    membersCount++;
+                    membersList.innerHTML += `
+                        <div class="list-item" style="border-left-color: gold;">
+                            <div>
+                                <div class="plate">${plate} <span class="member-badge">Member</span></div>
+                                <div class="details">Phone: ${data.phone} <br> Total Visits: ${data.visits}</div>
+                            </div>
+                        </div>
+                    `;
+                }
+            }
+            if(membersCount === 0) membersList.innerHTML = '<p style="color:var(--text-light);">No cars have reached 3 visits yet.</p>';
         }
 
-        // --- Rendering Logic ---
         function renderList(filterText = '') {
             const listContainer = document.getElementById('parkingList');
             listContainer.innerHTML = '';
-
-            let displayData = [...instanceData].reverse();
+            let displayData = [...instanceData];
 
             if (filterText) {
                 const lowerFilter = filterText.toLowerCase();
                 displayData = displayData.filter(car => 
-                    car.plate.toLowerCase().includes(lowerFilter) || 
-                    car.phone.includes(lowerFilter)
+                    car.plate.toLowerCase().includes(lowerFilter) || car.phone.includes(lowerFilter)
                 );
             }
 
             if (displayData.length === 0) {
-                listContainer.innerHTML = '<p style="text-align:center; color:#999;">No cars logged yet.</p>';
+                listContainer.innerHTML = '<p style="text-align:center; color:var(--text-light);">No cars registered yet.</p>';
                 return;
             }
 
             displayData.forEach(car => {
+                const globalData = globalCars[car.plate];
+                const isMember = globalData && globalData.visits >= 3;
+                
                 const exitHtml = car.exited 
-                    ? `<div style="color: #666; font-size: 13px; font-weight: bold; margin-top: 8px; text-align: right;">Exited at ${car.timeOut}</div>` 
-                    : `<button class="btn-exit" onclick="markExited(${car.id})">Exit Car</button>`;
+                    ? `<div style="color: var(--text-light); font-size: 13px; font-weight: bold; margin-top: 5px; text-align: right;">Left at ${car.timeOut}</div>` 
+                    : `<button class="btn-maroon" onclick="markExited('${car.id}')">Exit Car</button>`;
 
                 listContainer.innerHTML += `
                     <div class="list-item">
                         <div>
-                            <div class="plate">${car.plate}</div>
-                            <div class="details">Phone: ${car.phone} <br> Time In: ${car.timeIn}</div>
+                            <div class="plate">${car.plate} ${isMember ? '<span class="member-badge">Member</span>' : ''}</div>
+                            <div class="details">Phone: ${car.phone} <br> In: ${car.timeIn}</div>
                         </div>
-                        <div>
+                        <div style="text-align: right;">
                             <div class="action-buttons">
-                                <button class="btn-edit" onclick="openEdit(${car.id})">Edit</button>
+                                <button class="btn-edit" onclick="openEdit('${car.id}')">Edit</button>
                                 ${!car.exited ? exitHtml : ''}
                             </div>
                             ${car.exited ? exitHtml : ''}
@@ -400,10 +552,31 @@
             });
         }
 
-        function searchList() {
+        window.searchList = () => {
             const searchText = document.getElementById('searchInput').value;
             renderList(searchText);
-        }
+        };
+
+        window.exportToExcel = () => {
+            if (instanceData.length === 0) return alert("No data to download!");
+
+            let csvContent = "Date,Number Plate,Phone Number,Time In,Time Out,Status\n";
+            instanceData.forEach(car => {
+                const status = car.exited ? "Exited" : "Still Parked";
+                const timeOut = car.exited ? car.timeOut : "N/A";
+                csvContent += `"${car.date}","${car.plate}","=""${car.phone}""","${car.timeIn}","${timeOut}","${status}"\n`;
+            });
+
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement("a");
+            const url = URL.createObjectURL(blob);
+            link.setAttribute("href", url);
+            link.setAttribute("download", `DCA_${currentInstanceDate}_Parking_Log.csv`);
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        };
     </script>
 </body>
 </html>
